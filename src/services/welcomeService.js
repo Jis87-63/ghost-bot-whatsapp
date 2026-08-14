@@ -1,0 +1,2 @@
+import {box} from '../utils/formatter.js';import {mentionText} from '../utils/mentions.js';
+export async function sendWelcome(sock,jid,user){const text=box('👋 BEM-VINDO(A)',`🎉 Novo membro detectado!\n\n👤 ${mentionText(user)}\n\nSeja muito bem-vindo(a)!\n\n📌 Leia as regras\n🤝 Respeite os membros\n🚫 Evite spam\n\nAproveite o grupo! ❤️`);try{const url=await sock.profilePictureUrl(user,'image');await sock.sendMessage(jid,{image:{url},caption:text,mentions:[user]});}catch{await sock.sendMessage(jid,{text,mentions:[user]});}}

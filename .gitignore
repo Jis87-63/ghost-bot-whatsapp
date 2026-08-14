@@ -1,0 +1,14 @@
+.env
+secret/keys/*.json
+secret/keys/*.env
+!secret/keys/*.example.json
+!secret/keys/*.example.env
+session/
+sessions/
+auth_info/
+downloads/
+logs/
+backups/
+node_modules/
+npm-debug.log*
+.DS_Store

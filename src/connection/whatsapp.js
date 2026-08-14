@@ -1,0 +1,3 @@
+import makeWASocket,{Browsers,fetchLatestBaileysVersion} from '@whiskeysockets/baileys';import P from 'pino';import {loadAuth} from './auth.js';import {bindEvents} from './events.js';import {shouldReconnect} from './reconnect.js';
+let attempts=0;
+export async function startWhatsApp(){const {state,saveCreds}=await loadAuth();const {version}=await fetchLatestBaileysVersion();const sock=makeWASocket({version,auth:state,browser:Browsers.ubuntu('Ghost Bot'),logger:P({level:'silent'}),printQRInTerminal:false,markOnlineOnConnect:false,syncFullHistory:false});bindEvents(sock,saveCreds,async last=>{const d=shouldReconnect(last,++attempts);console.log(d.reason);if(d.reconnect)setTimeout(startWhatsApp,3000);});return sock;}

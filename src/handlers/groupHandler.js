@@ -1,0 +1,2 @@
+import {getGroupSettings} from '../services/groupService.js';import {sendWelcome} from '../services/welcomeService.js';import {sendGoodbye} from '../services/goodbyeService.js';
+export async function handleGroupParticipants(sock,ev){const settings=await getGroupSettings(ev.id);for(const p of ev.participants||[]){if(ev.action==='add'&&settings.bemvindo)await sendWelcome(sock,ev.id,p);if((ev.action==='remove'||ev.action==='leave')&&settings.despedida)await sendGoodbye(sock,ev.id,p);}}

@@ -1,0 +1,1 @@
+export const userMenu=name=>`╭━━━━━━━━━━━━━━━━━━━━━━╮\n┃     👻 GHOST BOT      ┃\n╰━━━━━━━━━━━━━━━━━━━━━━╯\n\n👋 Olá, ${name||'!'}\n\nSou o GHOST BOT.\n\n🤖 Automação WhatsApp\n🛡️ Proteção\n👥 Grupos\n📥 Downloader\n\n━━━━━━━━━━━━━━━━━━━━━━\n\n🧪 TESTAR BOT\n\n💰 ALUGAR\n\n📋 PLANOS\n\n🎨 PERSONALIZAR\n\n🆘 SUPORTE\n\n━━━━━━━━━━━━━━━━━━━━━━\n\n⚡ Digite .menu`;
