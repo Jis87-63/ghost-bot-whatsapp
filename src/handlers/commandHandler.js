@@ -1,7 +1,14 @@
 import fs from 'node:fs';import config from '../config/config.js';import {ownerMenu} from '../menus/ownerMenu.js';import {adminMenu} from '../menus/adminMenu.js';import {userMenu} from '../menus/userMenu.js';import {plansText} from '../services/planService.js';import {startTrial,getTrial,trialMenu} from '../services/trialService.js';import {addOwner,delOwner,listOwners} from '../services/ownerService.js';import {listGroups,setGroupSetting,getGroupSettings} from '../services/groupService.js';import {addWarning} from '../services/moderationService.js';import {analyzeDownload,downloadFoundText} from '../services/downloadService.js';import {box,jidToPhone} from '../utils/formatter.js';import {react,reactions} from '../utils/reactions.js';import {withTyping} from '../utils/presence.js';import {parseOnOff} from '../utils/validators.js';
 const selections=new Map();
+async function sendMenu(sock, ctx, msg, caption) {
+  const png = config.paths.menuImage.replace(/\.svg$/i, '.png');
+  if (fs.existsSync(png)) {
+    return sock.sendMessage(ctx.jid, { image: fs.readFileSync(png), caption }, { quoted: msg });
+  }
+  return sock.sendMessage(ctx.jid, { text: caption }, { quoted: msg });
+}
 export async function handleCommand(sock,msg,ctx,text){const [raw,...args]=text.slice(config.prefix.length).trim().split(/\s+/);const cmd=(raw||'').toLowerCase();const arg=args.join(' ');const reply=t=>sock.sendMessage(ctx.jid,{text:t},{quoted:msg});
- if(['menu','help'].includes(cmd)){if(ctx.isOwner)return reply(ownerMenu({groups:(await listGroups(sock).catch(()=>[])).length})); if(ctx.isGroupAdmin)return reply(adminMenu()); const t=await getTrial(ctx.phone); return reply(t?.status==='ACTIVE'?trialMenu(t):userMenu('@'+ctx.phone));}
+ if(['menu','help'].includes(cmd)){if(ctx.isOwner)return sendMenu(sock,ctx,msg,ownerMenu({groups:(await listGroups(sock).catch(()=>[])).length})); if(ctx.isGroupAdmin)return sendMenu(sock,ctx,msg,adminMenu()); const t=await getTrial(ctx.phone); return sendMenu(sock,ctx,msg,t?.status==='ACTIVE'?trialMenu(t):userMenu('@'+ctx.phone));}
  if(cmd==='ping')return reply('🏓 pong');
  if(cmd==='status')return reply(box('📊 STATUS',`🟢 WhatsApp\n🟢 Firebase/Database quando configurado\n🟢 Downloader\n🟢 Commands\n\nUptime: ${Math.floor(process.uptime())}s`));
  if(cmd==='suporte')return reply(box('🆘 SUPORTE',`Precisa de ajuda?\n\n📱 WhatsApp:\n${config.supportNumber||'Configure SUPPORT_NUMBER no .env'}`));

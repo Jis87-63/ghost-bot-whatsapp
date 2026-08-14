@@ -5,7 +5,7 @@ Sistema Node.js modular para automação WhatsApp com Baileys, Firebase Admin SD
 ## Análise técnica
 
 1. **Arquitetura proposta:** entrada em `src/index.js`, conexão em `src/connection`, handlers de eventos em `src/handlers`, regras em `src/services`, persistência em `src/database`, menus em `src/menus` e utilitários reutilizáveis em `src/utils`.
-2. **Dependências:** `@whiskeysockets/baileys` para WhatsApp Web, `firebase-admin` para Realtime Database, `dotenv`, `qrcode-terminal`, `pino`, `link-preview-js`, `file-type` e dependências auxiliares. Em 14/08/2026, a consulta via npm da rede local retornou 403, então a versão foi conferida por fontes públicas: Baileys `7.0.0-rc14` e Firebase Admin `14.2.0`.
+2. **Dependências:** `@whiskeysockets/baileys` para WhatsApp Web, `firebase-admin` para Realtime Database, `dotenv`, `qrcode-terminal` e `pino`. O projeto evita dependências pesadas/opcionais para reduzir falhas e custo de instalação no Termux. Em 14/08/2026, a consulta via npm da rede local retornou 403, então a versão foi conferida por fontes públicas: Baileys `7.0.0-rc14` e Firebase Admin `14.2.0`.
 3. **Estrutura:** segue a árvore solicitada, com `secret/keys`, `session`, `downloads`, `logs`, `backups` e módulos pequenos.
 4. **Fluxo de conexão:** `npm start` carrega `.env`, Firebase, owner, cria sessão multi-arquivo e mostra QR no terminal. Se desconectar, reconecta até limite; logout definitivo exige apagar `session/`.
 5. **Fluxo de mensagens:** o bot ignora mensagens normais em grupo, exceto prefixo, privado, owner ou contexto de comando. Privado novo recebe menu comercial.
@@ -45,7 +45,7 @@ Recomendado: Node.js 20 ou superior.
 ```bash
 git clone URL_DO_REPOSITORIO
 cd ghost-whatsapp-automation
-npm install
+npm install --omit=optional
 ```
 
 ## Configuração
@@ -81,6 +81,27 @@ nano secret/keys/firebase.json
 ```
 
 Cole o JSON completo. Nunca envie esse arquivo para o Git. `.gitignore` protege `secret/keys/*.json` e mantém apenas exemplos.
+
+> **Importante:** se uma private key foi compartilhada em conversa, issue, commit, print ou qualquer canal fora do servidor, revogue essa chave no Firebase Console e gere uma nova. Mesmo em repositório privado, a prática correta é nunca colocar service account real no código.
+
+### Configuração automática do Firebase sem editar arquivo manualmente
+
+Se quiser criar `secret/keys/firebase.json` sem abrir o `nano`, use uma variável temporária. O valor não entra no Git:
+
+```bash
+export FIREBASE_SERVICE_ACCOUNT_JSON='{"type":"service_account","project_id":"slayer-bot-pro-v2","private_key":"SUA_PRIVATE_KEY","client_email":"SEU_CLIENT_EMAIL"}'
+npm run setup:firebase
+unset FIREBASE_SERVICE_ACCOUNT_JSON
+```
+
+Ou em base64, mais seguro para quebras de linha:
+
+```bash
+base64 -w 0 secret/keys/firebase.json > /tmp/firebase.b64
+export FIREBASE_SERVICE_ACCOUNT_BASE64="$(cat /tmp/firebase.b64)"
+npm run setup:firebase
+unset FIREBASE_SERVICE_ACCOUNT_BASE64
+```
 
 Também é possível usar:
 
@@ -147,14 +168,14 @@ Atualizar:
 
 ```bash
 git pull
-npm install
+npm install --omit=optional
 npm start
 ```
 
 Apagar sessão e gerar novo QR:
 
 ```bash
-rm -rf session
+npm run clean:session
 npm start
 ```
 
@@ -177,7 +198,7 @@ Restaurar:
 
 ```bash
 tar -xzf backups/ghost-config.tar.gz
-npm install
+npm install --omit=optional
 npm start
 ```
 
@@ -196,7 +217,7 @@ pkg update
 pkg upgrade
 pkg install nodejs git python make clang
 npm cache clean --force
-npm install
+npm install --omit=optional
 ```
 
 Se o QR não aparecer, apague `session/` e tente novamente. Se desconectar por logout, uma nova sessão precisa ser criada.
@@ -251,7 +272,16 @@ pkg install librsvg
 rsvg-convert src/assets/ghost-menu.svg -o src/assets/ghost-menu.png
 ```
 
-A descrição/caption pode ser o menu de comandos.
+A descrição/caption é o texto do menu de comandos. O bot envia automaticamente `src/assets/ghost-menu.png` quando existir; se só houver o SVG, ele envia o menu como texto. Para personalizar letras/estilo, edite o SVG ou gere um PNG novo com sua arte.
+
+## Comandos úteis de manutenção
+
+```bash
+npm run doctor
+npm run clean:session
+npm run clean:downloads
+npm run check
+```
 
 ## Segurança
 
