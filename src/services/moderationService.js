@@ -1,0 +1,3 @@
+import {get,set} from '../database/store.js';import {box} from '../utils/formatter.js';
+export async function addWarning(jid,user){const path=`warnings/${jid}/${user}`;const cur=await get(path,{count:0});const next={count:(cur.count||0)+1,updatedAt:new Date().toISOString()};await set(path,next);return next.count;}
+export async function moderateMessage(sock,msg,ctx,settings){const m=msg.message||{};const text=m.conversation||m.extendedTextMessage?.text||'';if(settings.antilink&&/(https?:\/\/|chat\.whatsapp\.com\/)/i.test(text)&&!ctx.isGroupAdmin&&!ctx.isOwner){await sock.sendMessage(ctx.jid,{text:box('🛡️ MODERAÇÃO','Link detectado. Envie links apenas com autorização.')},{quoted:msg});return true;}return false;}

@@ -1,0 +1,4 @@
+import 'dotenv/config';
+import path from 'node:path';
+export const config={env:process.env.NODE_ENV||'production',botName:process.env.BOT_NAME||'GHOST BOT',prefix:process.env.COMMAND_PREFIX||'.',ownerNumber:process.env.OWNER_NUMBER||'258871009140',trialDays:Number(process.env.TRIAL_DAYS||2),supportNumber:process.env.SUPPORT_NUMBER||'',firebase:{projectId:process.env.FIREBASE_PROJECT_ID||'slayer-bot-pro-v2',databaseURL:process.env.FIREBASE_DATABASE_URL||'https://slayer-bot-pro-v2-default-rtdb.firebaseio.com',serviceAccountPath:process.env.FIREBASE_SERVICE_ACCOUNT_PATH||'./secret/keys/firebase.json'},paths:{session:path.resolve('session'),downloads:path.resolve('downloads'),logs:path.resolve('logs'),backups:path.resolve('backups'),menuImage:path.resolve('src/assets/ghost-menu.svg')},limits:{downloadMaxBytes:50*1024*1024,downloadTtlMs:30*60*1000,spamWindowMs:7000,spamMaxMessages:5,warnLimit:3}};
+export default config;
