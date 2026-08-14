@@ -1,0 +1,1 @@
+export const adminMenu=()=>`╭━━〔 🛡️ GHOST ADMIN 〕━━╮\n┃\n┃ 👥 GRUPO\n┃\n┃ .grupo\n┃ .link\n┃ .regras\n┃\n┃ 🛡️ MODERAÇÃO\n┃\n┃ .ban\n┃ .warn\n┃ .antilink\n┃ .antispam\n┃ .antifoto\n┃ .antivideo\n┃ .antiaudio\n┃\n┃ 👋 AUTOMAÇÃO\n┃\n┃ .bemvindo\n┃ .despedida\n┃\n╰━━━━━━━━━━━━━━━━━━━━╯`;

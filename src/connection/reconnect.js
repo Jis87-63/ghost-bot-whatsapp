@@ -1,0 +1,2 @@
+import {DisconnectReason} from '@whiskeysockets/baileys';
+export function shouldReconnect(lastDisconnect,attempt,max=5){const code=lastDisconnect?.error?.output?.statusCode;if(code===DisconnectReason.loggedOut)return {reconnect:false,reason:'Sessão invalidada/logout. Apague session/ para novo QR.'};if(attempt>=max)return {reconnect:false,reason:'Limite de reconexão atingido.'};return {reconnect:true,reason:`Reconectando (${attempt}/${max})...`};}
